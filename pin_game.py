@@ -18,7 +18,7 @@ def main() -> None:
     for attempt in range(1, 11):
         guess = input(f"Attempt {attempt}/10 - Enter a 4-digit PIN guess: ").strip()
 
-        while not (len(guess) == 4 and guess.isdigit()):
+        while not (len(guess) == 4 and guess.isascii() and guess.isdigit()):
             guess = input("Invalid input. Enter exactly 4 digits: ").strip()
 
         correct_position, wrong_position = evaluate_guess(secret_pin, guess)
